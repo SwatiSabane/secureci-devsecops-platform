@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+
+# Database
+db.sqlite3
+
+# VS Code
+.vscode/
+
+# Reports
+reports/*.json
+reports/*.pdf
+
+# Cloned repositories
+repositories/cloned/
+
+# Environment variables
+.env
+
+# Logs
+*.log

@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+📊 SecureCI Dashboard
+
+</h2>
+
+<div class="row g-3">
+
+<div class="col-md-2">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2>{{ repositories }}</h2>
+<p>Repositories</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-2">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2>{{ scans }}</h2>
+<p>Scans</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-2">
+<div class="card shadow text-center">
+<div class="card-body">
+<h2>{{ total_findings }}</h2>
+<p>Total Findings</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-2">
+<div class="card border-danger shadow text-center">
+<div class="card-body">
+<h2 class="text-danger">
+{{ high }}
+</h2>
+<p>High</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-2">
+<div class="card border-warning shadow text-center">
+<div class="card-body">
+<h2 class="text-warning">
+{{ medium }}
+</h2>
+<p>Medium</p>
+</div>
+</div>
+</div>
+
+<div class="col-md-2">
+<div class="card border-success shadow text-center">
+<div class="card-body">
+<h2 class="text-success">
+{{ low }}
+</h2>
+<p>Low</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+<h4>
+
+📊 Findings by Severity
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div style="height:350px;">
+
+<canvas id="severityChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<h3 class="mt-5">
+
+🛡 Recent Findings
+
+</h3>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Severity</th>
+
+<th>Repository</th>
+
+<th>File</th>
+
+<th>Line</th>
+
+<th>Issue</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for finding in recent_findings %}
+
+<tr>
+
+<td>
+
+{% if finding.severity == "HIGH" %}
+
+<span class="badge bg-danger">
+
+HIGH
+
+</span>
+
+{% elif finding.severity == "MEDIUM" %}
+
+<span class="badge bg-warning">
+
+MEDIUM
+
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+
+LOW
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ finding.scan.repository.name }}
+
+</td>
+
+<td>
+
+{{ finding.file_name|truncatechars:40 }}
+
+</td>
+
+<td>
+
+{{ finding.line_number }}
+
+</td>
+
+<td>
+
+{{ finding.issue|truncatechars:80 }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const ctx = document.getElementById("severityChart");
+
+new Chart(ctx,{
+
+type:"pie",
+
+data:{
+
+labels:["High","Medium","Low"],
+
+datasets:[{
+
+data:[
+
+{{ high }},
+
+{{ medium }},
+
+{{ low }}
+
+],
+
+backgroundColor:[
+
+"#dc3545",
+
+"#ffc107",
+
+"#198754"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false
+
+}
+
+});
+
+</script>
+
+{% endblock %}
